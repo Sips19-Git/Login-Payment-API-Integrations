@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="register-form">
+
+        <h2>Register Here</h2>
+
+        <form id="registerForm" action="#" method="POST"   onsubmit="validateRegister(event)">
+
+            <!-- Name -->
+
+            <div class="register-form-group">
+
+                <label for="name">Name:</label>
+
+                <input type="text" id="name" name="name"
+                    class="name"
+                    placeholder="Please enter name" required>
+
+                <small id="name-error" class="error"></small>
+
+            </div>
+
+
+            <!-- Last Name -->
+
+            <div class="register-form-group">
+
+                <label for="last-name">Last Name:</label>
+
+                <input type="text" id="last-name" name="lastName"
+                    class="last-name"
+                    placeholder="Please enter last name" required>
+
+                <small id="last-name-error" class="error"></small>
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="register-form-group">
+
+                <label for="email">Email:</label>
+
+                <input type="email" id="email" name="email"
+                    class="email"
+                    placeholder="Please enter email" required>
+
+                <small id="email-error" class="error"></small>
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="register-form-group">
+
+                <label for="password">Password:</label>
+
+                <input type="password" id="password" name="password"
+                    class="password"
+                    placeholder="Please enter password" required>
+
+                <small id="password-error" class="error"></small>
+
+            </div>
+
+
+            <!-- Phone Number -->
+
+            <div class="register-form-group">
+
+                <label for="phone-number">Phone Number:</label>
+
+                <input type="tel" id="phone-number" name="phoneNumber"
+                    class="phone-number"
+                    placeholder="Please enter phone number" required>
+
+                <small id="phone-error" class="error"></small>
+
+            </div>
+
+
+            <!-- Register Button -->
+
+                <button type="submit" class="register-submit-btn" alt =" index.html">Register</button>
+        
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Supabase Connection -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabaseClient.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

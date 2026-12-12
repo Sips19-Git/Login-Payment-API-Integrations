@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Status</title>
+</head>
+
+<body>
+
+    <h2>Payment Status</h2>
+
+    <p id="payment-message">Checking your payment...</p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+
+    <script>
+        async function checkPayment() {
+
+            const message = document.getElementById("payment-message");
+
+            const params = new URLSearchParams(window.location.search);
+            const reference = params.get("reference");
+
+            if (!reference) {
+                message.textContent = "Payment reference is missing.";
+                return;
+            }
+
+            const { data: sessionData } =
+                await window.supabaseClient.auth.getSession();
+
+            if (!sessionData.session) {
+                message.textContent =
+                    "Please log in to view your payment status.";
+                return;
+            }
+
+            for (let attempt = 0; attempt < 20; attempt++) {
+
+                const { data, error } = await window.supabaseClient
+                    .from("payfast_payments")
+                    .select("status, amount")
+                    .eq("reference", reference)
+                    .maybeSingle();
+
+                if (error) {
+                    message.textContent =
+                        "Unable to check payment status.";
+                    return;
+                }
+
+                if (!data) {
+                    message.textContent = "Payment record not found.";
+                    return;
+                }
+
+                if (data.status === "complete") {
+                    message.textContent =
+                        "Payment successful! Amount: R" +
+                        Number(data.amount).toFixed(2);
+                    return;
+                }
+
+                if (data.status === "cancelled") {
+                    message.textContent = "Your payment was cancelled.";
+                    return;
+                }
+
+                message.textContent =
+                    "Your payment is being confirmed. Please wait...";
+
+                await new Promise(resolve => setTimeout(resolve, 3000));
+            }
+
+            message.textContent =
+                "Your payment is still pending. Please check again later.";
+        }
+
+        checkPayment();
+    </script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabaseClient.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

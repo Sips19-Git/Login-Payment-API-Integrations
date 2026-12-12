@@ -1,0 +1,883 @@
+/* ---------- Tokens ---------- */
+:root {
+    --bg: #e8edf1;
+    --surface: #ffffff;
+    --ink: #14202b;
+    --ink-soft: #5b6b79;
+    --line: #cfd8e0;
+    --field: #f5f8fa;
+    --accent: #0e6f62;
+    --accent-dark: #0a574d;
+    --accent-ring: rgba(9, 61, 125, 0.25);
+    --error: #c0362c;
+    --radius: 12px;
+}
+ 
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+ 
+.Payment-form{
+ 
+    width: 400px;
+    max-width: 350px;
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    animation: fadeIn 1s ease-in-out;
+    box-sizing: border-box;
+
+ 
+}
+  
+.Payment-form h2 {
+    margin-bottom: 20px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-align: center;
+}
+
+
+.form-group {
+    margin-bottom: 16px;
+}
+ 
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+ 
+.form-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+ 
+.form-group input::placeholder {
+    color: #94a3b0;
+}
+ 
+.form-group input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-ring);
+}
+ 
+.form-group input.invalid {
+    border-color: var(--error);
+    background: #fff;
+}
+ 
+.form-group input.invalid:focus {
+    box-shadow: 0 0 0 4px rgba(192, 54, 44, 0.2);
+}
+ 
+/* "R" currency prefix */
+.input-prefix {
+    position: relative;
+}
+ 
+.input-prefix span {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 700;
+    color: var(--ink-soft);
+    pointer-events: none;
+}
+ 
+.input-prefix input {
+    padding-left: 34px;
+}
+ 
+.row {
+    display: flex;
+    gap: 12px;
+}
+ 
+.row .form-group {
+    flex: 1;
+    min-width: 0;
+}
+ 
+/* ---------- Errors ---------- */
+.error {
+    display: block;
+    min-height: 0;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: var(--error);
+}
+ 
+.error:empty {
+    display: none;
+}
+ 
+/* ---------- Button ---------- */
+.submit-btn {
+    width: 100%;
+    height: 50px;
+    margin-top: 8px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+ 
+.submit-btn:hover {
+    background: var(--accent-dark);
+}
+ 
+.submit-btn:active {
+    transform: scale(0.99);
+}
+ 
+.submit-btn:focus-visible {
+    outline: 3px solid var(--accent-ring);
+    outline-offset: 3px;
+}
+ 
+.submit-btn.success {
+    background: #1a22b8;
+    pointer-events: none;
+}
+ 
+.powered {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+}
+ 
+@media (max-width: 480px) {
+ 
+    .row {
+        flex-direction: column;
+        gap: 10px;
+    }
+ 
+    .row .form-group {
+        flex: 1 1 100%;
+    }
+    .Payment-form {
+        width: 100%;
+        padding: 15px;
+    }
+ 
+    .Payment-form h2 {
+        font-size: 1rem;
+    }
+ 
+    .form-group input {
+        font-size: 0.8rem;
+    }
+ 
+    .submit-btn {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+}
+
+
+
+
+
+/* ---------- Login Form ---------- */
+
+.Login-form {
+    width: 100%;
+    max-width: 350px;
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    animation: fadeIn 1s ease-in-out;
+}
+
+.Login-form h2 {
+    margin-bottom: 20px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-align: center;
+}
+
+/* ---------- Input Fields ---------- */
+
+.login-form-group {
+    margin-bottom: 16px;
+}
+
+.login-form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.login-form-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.login-form-group input::placeholder {
+    color: #94a3b0;
+}
+
+.login-form-group input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+/* ---------- Forgot Password & Remember Me ---------- */
+
+.row {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.forgot-password {
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.login-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.login-checkbox input {
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* ---------- Register  Button ---------- */
+
+
+
+.register-link{
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.8rem;
+    margin-right: 10px;
+ 
+}
+
+.register-link a {
+    color: var(--accent);
+    text-decoration: none;
+    
+}
+
+
+
+
+
+/* ---------- Login Button ----------    */
+
+.login-submit-btn {
+    width: 100%;
+    height: 40px;
+    margin-top: 8px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+    
+}
+
+.login-submit-btn:hover {
+    background: var(--accent-dark);
+}
+
+.login-submit-btn:active {
+    transform: scale(0.99);
+}
+
+.login-submit-btn:focus-visible {
+    outline: 3px solid var(--accent-ring);
+    outline-offset: 3px;
+}
+
+/* ---------- Mobile Responsiveness ---------- */
+
+@media (max-width: 480px) {
+    .Login-form {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .Login-form h2 {
+        font-size: 1rem;
+    }
+
+    .login-form-group input {
+        font-size: 0.8rem;
+    }
+
+    .row {
+        gap: 6px;
+    }
+
+    .forgot-password,
+    .login-checkbox {
+        font-size: 0.7rem;
+    }
+
+    .login-submit-btn {
+        font-size: 0.9rem;
+    }
+}
+
+
+
+/* ---------- Logout Form ---------- */
+
+.logout-form {
+    width: 100%;
+    max-width: 350px;
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    text-align: center;
+    
+}
+
+.logout-form h2 {
+    margin-bottom: 15px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.logout-form p {
+    margin-bottom: 20px;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+}
+
+.logout-btn {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: var(--accent-dark);
+}
+
+
+
+
+/* ---------- Reset Password Form ---------- */
+
+.Reset-form {
+    width: 100%;
+    max-width: 350px;
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    animation: fadeIn 1s ease-in-out;
+}
+
+.Reset-form h2 {
+    margin-bottom: 12px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.Reset-form p {
+    margin-bottom: 20px;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.reset-form-group {
+    margin-bottom: 16px;
+}
+
+.reset-form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.reset-form-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.95rem;
+}
+
+.reset-form-group input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.reset-submit-btn {
+    width: 100%;
+    height: 50px;
+    margin-top: 8px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reset-submit-btn:hover {
+    background: var(--accent-dark);
+}
+
+.reset-back {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.reset-back a {
+    color: var(--accent);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.reset-back a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Google Login ---------- */
+
+.google-login {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.google-btn {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    background: #ffffff;
+    color: #3c4043;
+
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.google-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+.google-btn:hover {
+    background: #f8faff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* GOOGLE SIGNUP */
+
+.google-signup {
+    width: 100%;
+    margin-top: 40px;
+}
+
+.google-signup-btn {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    
+    background: #ffffff;
+    color: #3c4043;
+
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.google-signup-btn img {
+    width: 20px;
+    height: 20px;
+}
+
+.google-signup-btn:hover {
+    background: #f8faff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+
+.google-signup p {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: black;
+    text-align: center;
+    margin-bottom: 10px;
+   
+
+}
+
+  /*  Log out message  */
+
+#logout-message {
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    margin: 15px 0;
+}
+
+
+
+
+/* ---------- Register Form ---------- */
+
+.register-form {
+    width: 100%;
+    max-width: 350px;
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* ---------- Register Heading ---------- */
+
+.register-form h2 {
+    margin-bottom: 20px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-align: center;
+}
+
+/* ---------- Input Fields ---------- */
+
+.register-form-group {
+    margin-bottom: 16px;
+}
+
+.register-form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.register-form-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.register-form-group input::placeholder {
+    color: #94a3b0;
+}
+
+.register-form-group input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+/* ---------- Error Messages ---------- */
+
+.register-form-group .error {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: var(--error);
+}
+
+/* ---------- Register Button ---------- */
+
+.register-submit-btn {
+    width: 100%;
+    height: 45px;
+    margin-top: 8px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.register-submit-btn:hover {
+    background: var(--accent-dark);
+}
+
+.register-submit-btn:active {
+    transform: scale(0.99);
+}
+
+.register-submit-btn:focus-visible {
+    outline: 3px solid var(--accent-ring);
+    outline-offset: 3px;
+}
+
+/* ---------- Mobile Responsiveness ---------- */
+
+@media (max-width: 480px) {
+
+    .register-form {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .register-form h2 {
+        font-size: 1rem;
+    }
+
+    .register-form-group input {
+        font-size: 0.8rem;
+    }
+
+    .register-submit-btn {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* ---------- INDEX / PAYMENT PAGE ---------- */
+
+.Payment-form {
+    width: 100%;
+    max-width: 350px;
+    background: var(--surface);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    animation: fadeIn 1s ease-in-out;
+}
+
+.Payment-form h2 {
+    margin-bottom: 25px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-align: center;
+}
+
+.Payment-form .form-group {
+    margin-bottom: 20px;
+}
+
+.Payment-form .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.Payment-form .input-prefix {
+    position: relative;
+}
+
+.Payment-form .input-prefix span {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 700;
+    color: var(--ink-soft);
+    pointer-events: none;
+}
+
+.Payment-form .input-prefix input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px 0 34px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.Payment-form .input-prefix input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.Payment-form .submit-btn {
+    width: 100%;
+    height: 50px;
+    margin-top: 8px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.Payment-form .submit-btn:hover {
+    background: var(--accent-dark);
+}
+
+.Payment-form .submit-btn:active {
+    transform: scale(0.99);
+}
+
+.Payment-form .submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.Payment-form .powered {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+
+    .Payment-form {
+        width: 100%;
+        max-width: 350px;
+        padding: 20px 15px;
+    }
+
+    .Payment-form h2 {
+        font-size: 1.1rem;
+    }
+
+    .Payment-form .input-prefix input {
+        font-size: 0.85rem;
+    }
+
+    .Payment-form .submit-btn {
+        font-size: 0.9rem;
+    }
+
+}
+
+
+

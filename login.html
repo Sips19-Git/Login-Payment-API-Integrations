@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div class="Login-form">
+        <h2>Login</h2>
+
+        <form action = "#" method = "post"  onsubmit="validateLogin(event)">
+
+            <div class="login-form-group">
+                <label for="email">Email: </label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                <small id="email-error" class="error"></small>
+            </div>
+            
+
+             <div class="login-form-group">
+               <label for="password">Password: </label>
+              <input type="password" id="password" name="password" placeholder="Enter your password" required>
+               <small id="email-error" class="error"></small>
+            </div>
+
+
+            <div class="login-row">
+
+              <button type="submit" class="login-submit-btn" alt =" index.html">Login</button>
+                                        
+            </div>
+
+            <div class="register-link">
+                <p>Don't have an account?<a href="register.html">Register here</a></p>
+
+            </div>
+
+
+        <div class="google-signup">
+
+            
+            <p>Or sign in with:</p>
+
+            <button type="button" class="google-signup-btn" id = "google-signin">
+                <img src="images/google-logo.jpg" alt="Google Logo" class="google-logo">
+                Sign in with Google
+            </button>
+           
+
+            
+
+
+        </div>
+
+        
+
+        <div class="row">
+
+            <a class = "forgot-password "  href = "reset-password.html" class = "forgot-password">Forgot Password?</a>
+            
+            <div class = "row login-checkbox">
+
+                <input type="checkbox" id = "remember-me" name = "remember-me">
+                <label for = "remember-me">Remember Me</label>
+
+            </div>
+
+
+        </div>
+            
+            
+     </form>
+
+
+
+    </form>
+
+
+ </div>
+ 
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabaseClient.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
